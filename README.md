@@ -1,31 +1,36 @@
 # CT1 · Příprava ke zkoušce
 
-**Hlavní látka končí přednáškou 9.** Cílem je umět nakreslit systém, vysvětlit rozhodnutí a předvídat, co se stane při změně nebo poruše. Otázky jsou vlastní procvičování podle slidů Tomáše Vitvara, Cloud Technologies 1, zimní semestr 2026/27. Oficiální okruhy nejsou k dispozici.
+**Hlavní výklad vede od [první přednášky](01-architektura-is.md) po [devátou](09-vykon.md).** Každá má svůj soubor, rozebrané příklady a čtyři otázky s rozbalovací odpovědí. Po devítce následuje procvičování. HTTP/2 je zvlášť jako volitelný doplněk.
 
-## Jak se učit
+Materiály vycházejí z prezentací Tomáše Vitvara *Cloud Technologies 1, zimní semestr 2026/27*. Čísla stran odpovídají souborům `lecture1-1p.pdf` až `lecture10-1p.pdf`. Příklady s obměněnými čísly a zkouškové otázky jsou vytvořené pro procvičení podle slidů. Oficiální okruhy nejsou k dispozici. Původní PDF zůstávají mimo repozitář.
 
-1. [Přednášky 1–5 · Od objednávky ke kontejneru](01-05.md) — navrhni služby, jejich komunikaci, hranice dat a prostředí pro běh.
-2. [Přednášky 6–9 · Od nasazení k výkonu](06-09.md) — vysvětli cestu od manifestu k běžící aplikaci, cestu požadavku a chování při zátěži.
-3. [Zkouška nanečisto · 8 situací a 6 výpočtů](zkouska.md) — odpovídej bez poznámek. Rozbalovací řešení obsahují čísla stran pro návrat ke zdroji.
+## Výklad po přednáškách
 
-Čísla stran odkazují na původní soubory `lecture1-1p.pdf` až `lecture10-1p.pdf`. Prezentace nejsou součástí repozitáře.
-
-## Poslední opakování bez poznámek
-
-| Přednáška | Dokážu vysvětlit… |
+| Přednáška | Co si po přečtení zkus bez poznámek |
 |---|---|
-| 1 · Architektury IS | proč stejný formát zpráv nestačí a kam přesunout logiku z tlustého klienta? |
-| 2 · Služby | jak může být košík stavový a služba stateless? Kdy zvolit frontu a kdy pub/sub? |
-| 3 · Mikroslužby | jak vyčlenit platby, napravit částečný neúspěch a omezit šíření výpadku? |
-| 4 · Cloud | co spravuji u jednotlivých modelů a jak oddělím data firem? |
-| 5 · Kontejnery | kdo spouští proces, co izoluje jádro a kam jdou zápisy? |
-| 6 · Koordinace | kdo vytváří Pod, kdo ho umístí a proč se při ztrátě většiny zastaví zápisy? |
-| 7 · Workloady | co nasadit pro API, DB, export a logy a jak Service objeví nové cíle? |
-| 8 · Síť | kde se rozhoduje podle IP, kde podle URL a co zůstane po pádu backendu? |
-| 9 · Výkon | proč roste p99 při nízkém CPU a kdy může další replika uškodit? |
+| [01 · Architektura informačního systému](01-architektura-is.md) | Nakresli změnu tarifu jako proces a jako komunikaci aplikací. Vysvětli, kde se liší syntaxe a význam. |
+| [02 · Služby a integrace](02-sluzby.md) | Obhaj stavový košík nad stateless API. Porovnej polling, frontu, odběr událostí a datovou pipeline. |
+| [03 · Mikroslužby](03-mikrosluzby.md) | Rozděl monolit, nakresli obě varianty sagy, navrhni kompenzaci a najdi vzory v k8shell. |
+| [04 · Cloudové architektury](04-cloud.md) | Podle odpovědnosti zvol službu. Odděl izolaci dat a běhu, vysvětli rozhodnutí mezi edge a cloudem. |
+| [05 · Kontejnery](05-kontejnery.md) | Sleduj start procesu přes runtime. Vysvětli namespaces, cgroups, microVM, vrstvy a build cache. |
+| [06 · Kubernetes a koordinace](06-koordinace.md) | Odliš konflikt při zápisu, převzetí Lease a volbu v Raftu. Spočítej, kdo má většinu. |
+| [07 · Workloady a služby](07-workloady.md) | Navrhni orders s DB, proveď rollout a vysvětli cestu paketu přes ClusterIP i návrat přes Helm. |
+| [08 · Spojení, proxy a load balancing](08-site.md) | Spočítej cenu navazování spojení. Najdi místo výběru backendu, změnu IP a ukončení TLS. |
+| [09 · Výkon a vysoká dostupnost](09-vykon.md) | Odvoď kapacitu poolů, rozpočet chyb, CPU kvótu a HPA. Interpretuj výsledek zátěžového testu. |
 
-**Zkus si nakreslit dvě schémata na jeden papír.** V prvním změň image a sleduj vznik nového Podu. Ve druhém pošli z prohlížeče požadavek na /api/orders až do DB. U každé šipky řekni, kdo rozhoduje, co musí znát a co se stane při výpadku cíle. U manifestu stačí popsat, co nastavuješ a jak se to projeví.
+## Zkouška nanečisto
+
+- [I · Osm situací a šest výpočtů](zkouska.md) pokrývá jednotlivé mechanismy. Odpověz nahlas, ukaž postup a až potom rozbal řešení.
+- [II · Dvě souvislé případové úlohy](zkouska-2.md) přidávají deset navazujících otázek. Nejdřív navrhneš objednávání konektivity pro více firem, potom vyřešíš incident při špičce.
+
+## Rychlé opakování
+
+Původní stručné přehledy jsou tu pro další průchod látkou. [L1–5 · Od objednávky ke kontejneru](01-05.md) a [L6–9 · Od nasazení k výkonu](06-09.md).
+
+Před zkouškou si nakresli **dva obrázky stejného systému**. V prvním změň image a sleduj vznik nového Podu. Ve druhém pošli z prohlížeče požadavek na /api/orders až do DB. U každé šipky řekni, kdo rozhoduje, co se přenáší a co se stane při výpadku cíle. U manifestu vysvětli, kterou vlastnost nastavuješ, kdo ji použije a jak poznáš chybu.
 
 ---
 
-[Volitelná 10 · HTTP/2 na pár minut](10-bonus.md) je samostatný doplněk mimo test.
+### Vedlejší přednáška
+
+[10 · HTTP/2 a rozdíl proti HTTP/3](10-bonus.md) je krátká samostatná sekce mimo obě cvičné zkoušky.

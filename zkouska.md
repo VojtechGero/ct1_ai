@@ -146,5 +146,6 @@ Půl jádra znamená 50 ms procesorového času v periodě. Čtyři současně b
 
 </details>
 
-**Vlastní kontrola** — za každou úlohu si dej 2 body, pokud vysvětlíš postup i důsledek, 1 za částečnou odpověď a 0 za tip. Vrať se hlavně k otázkám, kde znáš název technologie, ale nedokážeš popsat její chování při poruše. [Zpět na rozcestník](README.md)
+**Vlastní kontrola** — za každou úlohu si dej 2 body, pokud vysvětlíš postup i důsledek, 1 za částečnou odpověď a 0 za tip. Vrať se hlavně k otázkám, kde znáš název technologie, ale nedokážeš popsat její chování při poruše.
 
+[Pokračovat na souvislé případy](zkouska-2.md) · [Zpět na rozcestník](README.md)
